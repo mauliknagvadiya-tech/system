@@ -1,0 +1,2 @@
+import os\nfrom sqlalchemy import create_all, create_engine\nfrom sqlalchemy.ext.declarative import declarative_base\nfrom sqlalchemy.orm import sessionmaker\n\nDATABASE_URL = os.getenv(\"DATABASE_URL\", \"sqlite:///./app.db\")\n\n# Use check_same_thread=False for SQLite\nengine = create_engine(\n    DATABASE_URL, \n    connect_args={\"check_same_thread\": False} if "sqlite" in DATABASE_URL else {}
+)\n\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\n\nBase = declarative_base()

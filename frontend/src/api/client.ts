@@ -1,0 +1,1 @@
+import axios from 'axios';\n\nconst apiClient = axios.create({\n  baseURL: '/api/v1',\n});\n\napiClient.interceptors.request.use((config) => {\n  const token = localStorage.getItem('token');\n  if (token) {\n    config.headers.Authorization = `Bearer ${token}`\;\n  }\n  return config;\n});\n\nexport default apiClient;

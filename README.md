@@ -1,0 +1,1 @@
+# TaskFlow - Advanced Task Management\n\n## Setup\n\n### Backend\n1. `cd backend`\n2. `pip install -r requirements.txt`\n3. `uvicorn main:app --reload`\n\n### Frontend\n1. `cd frontend`\n2. `npm install`\n3. `npm run dev`\n\n## Features\n- Drag-and-drop task reordering\n- Real-time search and filtering\n- JWT Authentication\n- Responsive Tailwind UI
